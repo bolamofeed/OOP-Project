@@ -1,6 +1,8 @@
 #include "Input.h"
 #include "Output.h"
 #include <string>
+#include<iostream>
+using namespace std;
 
 Input::Input(window* pW) 
 {
@@ -63,7 +65,6 @@ ActionType Input::GetUserAction() const
 
 			switch (ClickedItemOrder)
 			{
-			
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;			
 			default: return EMPTY;
@@ -87,15 +88,19 @@ ActionType Input::GetUserAction() const
 	}	
 }
 
-//TODO
+//TODO:DONE
 CellPosition Input::GetCellClicked() const
 {
 	int x, y;
 	pWind->WaitMouseClick(x, y);
-
 	CellPosition cellPos;
-
-	//Complete the function
-
-	return cellPos;
+	if (y >= UI.ToolBarHeight && y < (UI.height - UI.StatusBarHeight) && x >= 0 && x < UI.width) {
+		x = x / UI.CellWidth;
+		y = (y - UI.ToolBarHeight) / UI.CellHeight;
+		cellPos.SetHCell(x);
+		cellPos.SetVCell(y);
+		return cellPos;
+	}
+		return cellPos;
+		
 }
