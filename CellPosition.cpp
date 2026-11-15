@@ -34,7 +34,7 @@ bool CellPosition::SetVCell(int v)
 //TODO:DONE
 bool CellPosition::SetHCell(int h) 
 {
-	if (h >= 0 && h <= 8) {
+	if (h >= 0 && h <= 10) {
 		hCell = h;
 		return true;
 	}
@@ -75,14 +75,21 @@ int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 //TODO:DONE
 CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
+	if (cellNum < 1 || cellNum>99)return CellPosition();
 	CellPosition cellPos(0, 0);
-	cellPos.SetVCell(8 - (cellNum / 11));
-	cellPos.SetHCell((cellNum % 11) - 1);
+	int horiz = (cellNum - 1) % 11;
+	cellPos.SetVCell(8 - ((cellNum - horiz -1) / 11));
+	cellPos.SetHCell(horiz);
 	return cellPos;
 }
 
 //TODO
 void CellPosition::AddCellNum (int addedNum)
 {
-	
+	addedNum += GetCellNumFromPosition(*this);
+	if (addedNum > 99)addedNum = 99;
+	CellPosition newCell = GetCellPositionFromNum(addedNum);
+	vCell = newCell.VCell();
+	hCell = newCell.HCell();
+
 }
