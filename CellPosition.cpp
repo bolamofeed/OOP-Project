@@ -64,17 +64,20 @@ int CellPosition::GetCellNum() const
 	return GetCellNumFromPosition(*this);
 }
 
-//TODO
+//TODO:DONE
 int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 {
 	int x=0;
+	x = (8 - cellPosition.VCell()) * 11 + cellPosition.HCell() + 1;
 	return x;
 }
 
-//TODO
+//TODO:DONE
 CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
 	CellPosition cellPos(0, 0);
+	cellPos.SetVCell(8 - (cellNum / 11));
+	cellPos.SetHCell((cellNum % 11) - 1);
 	return cellPos;
 }
 
