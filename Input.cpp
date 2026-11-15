@@ -65,6 +65,7 @@ ActionType Input::GetUserAction() const
 
 			switch (ClickedItemOrder)
 			{
+			
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;			
 			default: return EMPTY;

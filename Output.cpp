@@ -81,9 +81,10 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 	return x;
 }
 
-//TODO
+//TODO:DONE
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
+	pWind->DrawInteger(GetCellStartX(cellPos), GetCellStartY(cellPos), cardNum);
 	
 }
 
