@@ -83,7 +83,7 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 	return cellPos;
 }
 
-//TODO
+//TODO:DONE
 void CellPosition::AddCellNum (int addedNum)
 {
 	addedNum += GetCellNumFromPosition(*this);
