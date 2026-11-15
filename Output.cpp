@@ -63,17 +63,21 @@ Input* Output::CreateInput() const
 	return new Input(pWind);
 }
 
-//TODO
+//TODO:DONE
 int Output::GetCellStartX(const CellPosition & cellPos) const
 {
 	int x=0;
+	x = cellPos.HCell()-1;
+	x = x * UI.CellWidth;
 	return x;
 }
 
-//TODO
+//TODO:DONE
 int Output::GetCellStartY(const CellPosition & cellPos) const
 {
 	int x=0;
+	x = 8 -cellPos.VCell()-1;
+	x = x * UI.CellHeight;
 	return x;
 }
 
