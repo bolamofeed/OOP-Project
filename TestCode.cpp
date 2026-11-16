@@ -18,20 +18,26 @@ int main()
 	pOut->PrintMessage("TEST 1: Mainframe Grid (9x11) & Toolbar rendered. Click to test Program Cards.");
 	pIn->GetPointClicked(x, y);
 
-	//TODO
+	//TODO: DONE
 	// TEST 2: Drawing Program Cards (Cards 1, 7, 8, 10, 13)
 	CellPosition card_1(0, 0);   // at Node 89
 	CellPosition card_7(0, 10);  // at Node 99
+	CellPosition card_8(8, 0);
+	CellPosition card_10(4, 5);
+	CellPosition card_13(8, 10);
 	
 
 	pOut->DrawCell(card_1, 1);   
-	pOut->DrawCell(card_7, 7);   
+	pOut->DrawCell(card_7, 7);
+	pOut->DrawCell(card_8, 8);
+	pOut->DrawCell(card_10, 10);
+	pOut->DrawCell(card_13, 13);
 	
 
 	pOut->PrintMessage("TEST 2: Program Cards 1, 7, 8, 10, 13 drawn. Click to test GridRunners (Players).");
 	pIn->GetPointClicked(x, y);
 
-	//TODO
+	//TODO: DONE
 	// TEST 3: Drawing 4 GridRunners
 	CellPosition startNode(8, 0); // Cell 1
 	pOut->DrawPlayer(startNode, 0, UI.PlayerColors[0]);
@@ -43,11 +49,19 @@ int main()
 	pOut->PrintMessage("TEST 3: GridRunners P0..P3 drawn at Node 1. Click to test Elevators.");
 	pIn->GetPointClicked(x, y);
 
-	//TODO:complete the 4 elevators
+	//TODO:complete the 4 elevators: DONE
 	// TEST 4: Drawing 4 Elevators
 	CellPosition elev1(5, 2); // Row index 5 (Valid: not row 0 or row 8)
 	pOut->DrawElevator(elev1);
 
+	CellPosition elev2(3, 4);
+	pOut->DrawElevator(elev2);
+
+	CellPosition elev3(2, 5); 
+	pOut->DrawElevator(elev3);
+
+	CellPosition elev4(6, 8); 
+	pOut->DrawElevator(elev4);
 	
 
 
