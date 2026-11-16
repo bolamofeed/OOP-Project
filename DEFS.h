@@ -8,14 +8,14 @@
 enum ActionType // Supported user actions
 {
 	// [1] Actions of Design Mode
-	ADD_ELEVATOR,	// Add Elevator Action (replaces Ladder)
-	ADD_CARD,       // Add Program Card Action (Cards 1 - 13)
-	COPY_CARD,      // Copies a card to the clipboard
-	CUT_CARD,       // Cut a card to the clipboard
-	PASTE_CARD,     // Paste the card in the clipboard to the destination cell
-	EDIT_CARD,      // Edit the card values in the cell
-	DELETE_GAME_OBJ, // Delete the game object in the cell
-	SAVE_GRID,       // Saving information of the designed grid
+	ADD_ELEVATOR,	// Add Elevator Action (replaces Ladder) 
+	ADD_CARD,       // Add Program Card Action (Cards 1 - 13) 
+	COPY_CARD,      // Copies a card to the clipboard 
+	CUT_CARD,       // Cut a card to the clipboard 
+	PASTE_CARD,     // Paste the card in the clipboard to the destination cell 
+	EDIT_CARD,      // Edit the card values in the cell 
+	DELETE_GAME_OBJ, // Delete the game object in the cell 
+	SAVE_GRID,       // Saving information of the designed grid 
 	OPEN_GRID,       // Open a saved grid from a file and re-drawing it
 	EXIT,			// Exit Application
 	TO_PLAY_MODE,	// Switch to Mainframe Play Mode
