@@ -48,7 +48,7 @@ int Input::GetInteger(Output *pO) const
 	}
 }
 
-//TODO
+//TODO:DONE
 ActionType Input::GetUserAction() const
 {	
 	//Complete the function

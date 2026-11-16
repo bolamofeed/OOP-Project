@@ -114,7 +114,7 @@ void Output::ClearGridArea() const
 	}
 }
 
-//TODO
+//TODO:DONE
 void Output::CreateDesignModeToolBar() const
 {
 	UI.InterfaceMode = MODE_DESIGN;
