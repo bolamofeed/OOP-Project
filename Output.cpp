@@ -203,7 +203,7 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 
 	pWind->DrawInteger(x, y, cellNum);
 
-	//TODO uncomment the code
+	//TODO uncomment the code: DONE
 	if (cardNum != -1)
 		DrawCardNumber(cellPos, cardNum);
 	
@@ -211,6 +211,23 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 //TODO DrawPlayer as small circle
 void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const
 {
+	pWind->SetPen(playerColor);
+	pWind->SetBrush(playerColor);
+	int r = 8;
+
+	if (playerNum==0) {
+		pWind->DrawCircle(GetCellStartX(cellPos)+10, GetCellStartY(cellPos)+15, r, FILLED);
+	}
+	else if (playerNum == 1) {
+		pWind->DrawCircle(GetCellStartX(cellPos)+12+2*r, GetCellStartY(cellPos)+15, r, FILLED);
+	}
+	else if (playerNum == 2) {
+		pWind->DrawCircle(GetCellStartX(cellPos) + 10, GetCellStartY(cellPos) + 17 + 2*r, r, FILLED);
+	}
+	else if (playerNum == 3) {
+		pWind->DrawCircle(GetCellStartX(cellPos) + 12 + 2 * r, GetCellStartY(cellPos) + 17+ 2*r, r, FILLED);
+	}
+
 	
 }
 

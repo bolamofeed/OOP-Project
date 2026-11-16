@@ -35,7 +35,10 @@ int main()
 	// TEST 3: Drawing 4 GridRunners
 	CellPosition startNode(8, 0); // Cell 1
 	pOut->DrawPlayer(startNode, 0, UI.PlayerColors[0]);
-	
+	pOut->DrawPlayer(startNode, 1, UI.PlayerColors[1]);
+	pOut->DrawPlayer(startNode, 2, UI.PlayerColors[2]);
+	pOut->DrawPlayer(startNode, 3, UI.PlayerColors[3]);
+
 
 	pOut->PrintMessage("TEST 3: GridRunners P0..P3 drawn at Node 1. Click to test Elevators.");
 	pIn->GetPointClicked(x, y);
