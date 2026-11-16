@@ -208,7 +208,7 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 		DrawCardNumber(cellPos, cardNum);
 	
 }
-//TODO DrawPlayer as small circle
+//TODO DrawPlayer as small circle: DONE
 void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const
 {
 	pWind->SetPen(playerColor);
@@ -231,10 +231,11 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	
 }
 
-//TODO DrawElevator using an image
+//TODO DrawElevator using an image: DONE
 void Output::DrawElevator(const CellPosition & elevCell) const
 {
-
+	string Elevator="images\\Menu_elevator.jpg";
+	pWind->DrawImage(Elevator, GetCellStartX(elevCell) + UI.ElevatorXOffset, GetCellStartY(elevCell)-(UI.ElevatorYOffset), UI.CellWidth - 2 * UI.ElevatorXOffset, UI.ElevatorYOffset);
 }
 
 Output::~Output()
