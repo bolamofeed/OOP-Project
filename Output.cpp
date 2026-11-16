@@ -63,23 +63,28 @@ Input* Output::CreateInput() const
 	return new Input(pWind);
 }
 
-//TODO
+//TODO:DONE
 int Output::GetCellStartX(const CellPosition & cellPos) const
 {
 	int x=0;
+	x = cellPos.HCell()-1;
+	x = x * UI.CellWidth;
 	return x;
 }
 
-//TODO
+//TODO:DONE
 int Output::GetCellStartY(const CellPosition & cellPos) const
 {
 	int x=0;
+	x = 8 -cellPos.VCell()-1;
+	x = x * UI.CellHeight;
 	return x;
 }
 
-//TODO
+//TODO:DONE
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
+	pWind->DrawInteger(GetCellStartX(cellPos), GetCellStartY(cellPos), cardNum);
 	
 }
 
@@ -109,7 +114,7 @@ void Output::ClearGridArea() const
 	}
 }
 
-//TODO
+//TODO:DONE
 void Output::CreateDesignModeToolBar() const
 {
 	UI.InterfaceMode = MODE_DESIGN;
@@ -119,12 +124,21 @@ void Output::CreateDesignModeToolBar() const
 	
 	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
-
+	MenuItemImages[ITM_ADD_ELEVATOR] = "images\\Menu_Elevator.jpg";
+	MenuItemImages[ITM_ADD_CARD] = "images\\Menu_Card.jpg";
+	MenuItemImages[ITM_COPY_CARD] = "images\\Menu_Copy.jpg";
+	MenuItemImages[ITM_CUT_CARD] = "images\\Menu_Cut.jpg";
+	MenuItemImages[ITM_PASTE_CARD] = "images\\Menu_Paste.jpg";
+	MenuItemImages[ITM_EDIT_CARD] = "images\\Menu_Edit.jpg";
+	MenuItemImages[ITM_DELETE_GAME_OBJ] = "images\\Menu_Delete.jpg";
+	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_Save.jpg";
+	MenuItemImages[ITM_OPEN_GRID] = "images\\Menu_Open.jpg";
+	
 	for(int i = 0; i < DESIGN_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
 }
 
-//TODO
+//TODO:DONE
 void Output::CreatePlayModeToolBar() const
 {
 	UI.InterfaceMode = MODE_PLAY;
@@ -133,6 +147,11 @@ void Output::CreatePlayModeToolBar() const
 	string MenuItemImages[PLAY_ITM_COUNT];
 	
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
+	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
+	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
+	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_Input.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_New.jpg";
+
 
 	for(int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
