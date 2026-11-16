@@ -22,6 +22,15 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	
 	ITM_EXIT,              // Exit Application
 	ITM_SWITCH_TO_PLAY_MODE,
+	ITM_ADD_ELEVATOR,	// Add Elevator Action (replaces Ladder)
+	ITM_ADD_CARD,       // Add Program Card Action (Cards 1 - 13)
+	ITM_COPY_CARD,      // Copies a card to the clipboard
+	ITM_CUT_CARD,       // Cut a card to the clipboard
+	ITM_PASTE_CARD,     // Paste the card in the clipboard to the destination cell
+	ITM_EDIT_CARD,      // Edit the card values in the cell
+	ITM_DELETE_GAME_OBJ, // Delete the game object in the cell
+	ITM_SAVE_GRID,       // Saving information of the designed grid
+	ITM_OPEN_GRID,       // Open a saved grid from a file and re-drawing it
 
 	DESIGN_ITM_COUNT	// Number of items in Design Mode
 };
@@ -29,8 +38,13 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 //TODO
 enum PLAY_MODE_ITEMS // Items of Play Mode
 {
-	
+	ITM_EXIT_PLAY,
 	ITM_SWITCH_TO_DESIGN_MODE,
+	ITM_ROLL_DICE,
+	ITM_INPUT_DICE_VALUE,
+	ITM_NEW_GAME,
+	
+
 
 	PLAY_ITM_COUNT		// Number of items in Play Mode
 };
