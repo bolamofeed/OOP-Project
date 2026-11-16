@@ -84,8 +84,8 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 //TODO:DONE
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
+	if (cardNum>=1 && cardNum<=13)
 	pWind->DrawInteger(GetCellStartX(cellPos), GetCellStartY(cellPos), cardNum);
-	
 }
 
 void Output::ClearToolBar() const
@@ -165,10 +165,10 @@ void Output::PrintMessage(string msg) const
 	pWind->DrawString(10, UI.height - (int)(UI.StatusBarHeight / 1.4), msg);
 }
 
-//TODO
+//TODO:DONE
 void Output::PrintPlayersInfo(string info)
 {
-	
+	pWind->DrawString(11 * UI.MenuItemWidth, UI.wy, info);
 }
 
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
@@ -197,8 +197,8 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	pWind->DrawInteger(x, y, cellNum);
 
 	//TODO uncomment the code
-	/*if (cardNum != -1)
-		DrawCardNumber(cellPos, cardNum);*/
+	if (cardNum != -1)
+		DrawCardNumber(cellPos, cardNum);
 	
 }
 //TODO DrawPlayer as small circle
