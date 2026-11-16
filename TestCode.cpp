@@ -105,6 +105,46 @@ int main()
 			pOut->PrintMessage("Action: TO_DESIGN_MODE selected.");
 			pOut->CreateDesignModeToolBar();
 			break;
+		case ADD_ELEVATOR:
+			pOut->PrintMessage("Action: ADD_ELEVATOR selected.");
+			break;
+		
+		case COPY_CARD:
+			pOut->PrintMessage("Action: COPY_CARD selected.");
+			break;
+		case CUT_CARD:
+			pOut->PrintMessage("Action: CUT_CARD selected.");
+			break;
+		case PASTE_CARD:
+			pOut->PrintMessage("Action: PASTE_CARD selected.");
+			break;
+		case EDIT_CARD:
+			pOut->PrintMessage("Action: EDIT_CARD selected.");
+			break;
+		case DELETE_GAME_OBJ:
+			pOut->PrintMessage("Action: DELETE_GAME_OBJ selected.");
+			break;
+		case SAVE_GRID:
+			pOut->PrintMessage("Action: SAVE_GRID selected.");
+			break;
+		case OPEN_GRID:
+			pOut->PrintMessage("Action: OPEN_GRID selected.");
+			break;
+		case EMPTY:
+			pOut->PrintMessage("Action: EMPTY selected.");
+			break;
+		case INPUT_DICE_VALUE:
+			pOut->PrintMessage("Action: INPUT_DICE_VALUE selected.");
+			break;
+		case NEW_GAME:
+			pOut->PrintMessage("Action: NEW_GAME selected.");
+			break;
+		case GRID_AREA:
+			pOut->PrintMessage("Action: GRID_AREA selected.");
+			break;
+		case STATUS:
+			pOut->PrintMessage("Action: STATUS selected.");
+			break;
 		case EXIT:
 			break;
 		default:
