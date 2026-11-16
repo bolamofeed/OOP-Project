@@ -14,7 +14,7 @@ Output::Output()
 	UI.wx = 20;
 	UI.wy = 20;
 
-	UI.CellWidth = UI.width / NumHorizontalCells;
+	UI.CellWidth = (UI.width / NumHorizontalCells) -1;
 	UI.CellHeight = (UI.height - UI.ToolBarHeight - UI.StatusBarHeight) / NumVerticalCells;
 
 	// Dark Cyberpunk Theme Palette
@@ -67,7 +67,7 @@ Input* Output::CreateInput() const
 int Output::GetCellStartX(const CellPosition & cellPos) const
 {
 	int x=0;
-	x = cellPos.HCell()-1;
+	x = cellPos.HCell();
 	x = x * UI.CellWidth;
 	return x;
 }
@@ -76,16 +76,23 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 int Output::GetCellStartY(const CellPosition & cellPos) const
 {
 	int x=0;
-	x = 8 -cellPos.VCell()-1;
-	x = x * UI.CellHeight;
+	x = cellPos.VCell();
+	x = x * UI.CellHeight + UI.ToolBarHeight;
 	return x;
 }
 
 //TODO:DONE
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
-	pWind->DrawInteger(GetCellStartX(cellPos), GetCellStartY(cellPos), cardNum);
-	
+	if (cardNum >= 1 && cardNum <= 13) {
+		pWind->SetPen(UI.CardNumColor);
+		pWind->SetFont(UI.CardNumFont, BOLD | ITALICIZED, MODERN);
+		int w_Num, h_Num;
+		pWind->GetIntegerSize(w_Num, h_Num, cardNum);
+		int x = GetCellStartX(cellPos) + (UI.CellWidth - w_Num) / 2;
+		int y = GetCellStartY(cellPos) + (UI.CellHeight - h_Num) / 2;
+		pWind->DrawInteger(x, y, cardNum);
+	}
 }
 
 void Output::ClearToolBar() const
@@ -151,7 +158,7 @@ void Output::CreatePlayModeToolBar() const
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
 	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_Input.jpg";
 	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_New.jpg";
-
+	
 
 	for(int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
@@ -165,10 +172,10 @@ void Output::PrintMessage(string msg) const
 	pWind->DrawString(10, UI.height - (int)(UI.StatusBarHeight / 1.4), msg);
 }
 
-//TODO
+//TODO:DONE
 void Output::PrintPlayersInfo(string info)
 {
-	
+	pWind->DrawString(11 * UI.MenuItemWidth, UI.wy, info);
 }
 
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
@@ -196,21 +203,39 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 
 	pWind->DrawInteger(x, y, cellNum);
 
-	//TODO uncomment the code
-	/*if (cardNum != -1)
-		DrawCardNumber(cellPos, cardNum);*/
+	//TODO uncomment the code: DONE
+	if (cardNum != -1)
+		DrawCardNumber(cellPos, cardNum);
 	
 }
-//TODO DrawPlayer as small circle
+//TODO DrawPlayer as small circle: DONE
 void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const
 {
+	pWind->SetPen(playerColor);
+	pWind->SetBrush(playerColor);
+	int r = 8;
+
+	if (playerNum==0) {
+		pWind->DrawCircle(GetCellStartX(cellPos)+10, GetCellStartY(cellPos)+15, r, FILLED);
+	}
+	else if (playerNum == 1) {
+		pWind->DrawCircle(GetCellStartX(cellPos)+12+2*r, GetCellStartY(cellPos)+15, r, FILLED);
+	}
+	else if (playerNum == 2) {
+		pWind->DrawCircle(GetCellStartX(cellPos) + 10, GetCellStartY(cellPos) + 17 + 2*r, r, FILLED);
+	}
+	else if (playerNum == 3) {
+		pWind->DrawCircle(GetCellStartX(cellPos) + 12 + 2 * r, GetCellStartY(cellPos) + 17+ 2*r, r, FILLED);
+	}
+
 	
 }
 
-//TODO DrawElevator using an image
+//TODO DrawElevator using an image: DONE
 void Output::DrawElevator(const CellPosition & elevCell) const
 {
-
+	string Elevator="images\\Menu_elevator.jpg";
+	pWind->DrawImage(Elevator, GetCellStartX(elevCell) + UI.ElevatorXOffset, GetCellStartY(elevCell)-(UI.ElevatorYOffset), UI.CellWidth - 2 * UI.ElevatorXOffset, UI.ElevatorYOffset);
 }
 
 Output::~Output()
