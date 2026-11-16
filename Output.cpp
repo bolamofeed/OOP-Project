@@ -84,16 +84,15 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 //TODO:DONE
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
-	pWind->SetPen(UI.CardNumColor);
-	pWind->SetFont(UI.CardNumFont, BOLD | ITALICIZED, MODERN);
-	int w_Num,h_Num;
-	pWind->GetIntegerSize(w_Num, h_Num, cardNum);
-	int x = GetCellStartX(cellPos) + (UI.CellWidth - w_Num) / 2;
-	int y = GetCellStartY(cellPos) + (UI.CellHeight-h_Num) / 2;
-	pWind->DrawInteger(x, y, cardNum);
-	
-	if (cardNum>=1 && cardNum<=13)
-	pWind->DrawInteger(GetCellStartX(cellPos), GetCellStartY(cellPos), cardNum);
+	if (cardNum >= 1 && cardNum <= 13) {
+		pWind->SetPen(UI.CardNumColor);
+		pWind->SetFont(UI.CardNumFont, BOLD | ITALICIZED, MODERN);
+		int w_Num, h_Num;
+		pWind->GetIntegerSize(w_Num, h_Num, cardNum);
+		int x = GetCellStartX(cellPos) + (UI.CellWidth - w_Num) / 2;
+		int y = GetCellStartY(cellPos) + (UI.CellHeight - h_Num) / 2;
+		pWind->DrawInteger(x, y, cardNum);
+	}
 }
 
 void Output::ClearToolBar() const
