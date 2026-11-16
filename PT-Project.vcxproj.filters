@@ -131,6 +131,7 @@
     </ClCompile>
     <ClCompile Include="TestCode.cpp" />
     <ClCompile Include="CellPosition_test.cpp" />
+    <ClCompile Include="Output_test.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
