@@ -16,7 +16,7 @@ enum GUI_MODE		// Graphical user interface mode
 	MODE_PLAY       // Play mode
 };
 
-//TODO 
+//TODO:DONE 
 enum DESIGN_MODE_ITEMS // Items of Design Mode
 {
 	
@@ -35,7 +35,7 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	DESIGN_ITM_COUNT	// Number of items in Design Mode
 };
 
-//TODO
+//TODO:DONE
 enum PLAY_MODE_ITEMS // Items of Play Mode
 {
 	ITM_EXIT_PLAY,
