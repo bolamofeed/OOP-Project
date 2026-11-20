@@ -175,6 +175,7 @@ void Output::PrintMessage(string msg) const
 //TODO:DONE
 void Output::PrintPlayersInfo(string info)
 {
+	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->DrawString(11 * UI.MenuItemWidth, UI.wy, info);
 }
 
