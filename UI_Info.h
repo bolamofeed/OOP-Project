@@ -69,7 +69,7 @@ struct UI_Info	// User Interface Info
 
 	color CellColor_HasCard;	// Cell color if it has a program card
 	color CellColor_NoCard;		// Cell color if empty
-
+	color CellColor_NoCard2;
 	color ToolBarColor;			// Toolbar background color
 	color StatusBarColor;		// Statusbar background color
 
