@@ -1,5 +1,7 @@
 #include "Output.h"
 #include "Input.h"
+#include<iostream>
+using namespace std;
 
 Output::Output()
 {
@@ -19,10 +21,10 @@ Output::Output()
 
 	// Dark Cyberpunk Theme Palette
 	UI.MsgColor = GOLD;
-	UI.PlayerInfoColor = LIGHTBLUE;
+	UI.PlayerInfoColor = GOLD;
 
-	UI.ToolBarColor = DARKGRAY;
-	UI.StatusBarColor = DARKGRAY; 
+	UI.ToolBarColor = MINECRAFT;
+	UI.StatusBarColor = MINECRAFT;
 
 	UI.GridLineColor = NAVY;
 
@@ -176,6 +178,8 @@ void Output::PrintMessage(string msg) const
 //TODO:DONE
 void Output::PrintPlayersInfo(string info)
 {
+	pWind->SetBrush(UI.PlayerInfoColor);
+	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->DrawString(11 * UI.MenuItemWidth, UI.wy, info);
 }
 
@@ -188,14 +192,14 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	pWind->SetPen(UI.GridLineColor, 1);
 	if (cardNum == -1) {
 		if (cellNum % 2 == 0)
-			pWind->SetBrush(UI.CellColor_NoCard);
-		else pWind->SetBrush(UI.CellColor_NoCard2);
+			pWind->DrawImage("images\\mc.jpg", cellStartX, cellStartY, UI.CellWidth, UI.CellHeight);
+		else pWind->DrawImage("images\\mc1.jpg", cellStartX, cellStartY, UI.CellWidth, UI.CellHeight);
 	}
 		
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
 
-	pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
+	//pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
 
 	pWind->SetPen(UI.CellNumColor);
 	pWind->SetFont(UI.CellNumFont, BOLD, BY_NAME, "Consolas");
@@ -241,6 +245,15 @@ void Output::DrawElevator(const CellPosition & elevCell) const
 {
 	string Elevator="images\\Menu_elevator.jpg";
 	pWind->DrawImage(Elevator, GetCellStartX(elevCell) + UI.ElevatorXOffset, GetCellStartY(elevCell)-(UI.ElevatorYOffset), UI.CellWidth - 2 * UI.ElevatorXOffset, UI.ElevatorYOffset);
+}
+void Output::Create_Cancel() {
+	pWind->DrawImage("images\\Menu_Exit.jpg" , DESIGN_ITM_COUNT * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
+}
+void Output::Delete_Cancel() {
+	pWind->SetPen(UI.ToolBarColor, 1);
+	pWind->SetBrush(UI.ToolBarColor);
+	pWind->DrawRectangle((DESIGN_ITM_COUNT) * UI.MenuItemWidth, 0, (DESIGN_ITM_COUNT + 1) * UI.MenuItemWidth, UI.ToolBarHeight);
+	
 }
 
 Output::~Output()

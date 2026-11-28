@@ -29,9 +29,11 @@ enum ActionType // Supported user actions
 	TO_DESIGN_MODE,	// Switch back to Design Mode
 
 	// [3] Navigation / Click Areas
+	
 	EMPTY,			// Toolbar empty space
 	GRID_AREA,		// Mainframe Grid Click Area
 	STATUS,   // Status Bar Click Area
+	
 
 };
 
