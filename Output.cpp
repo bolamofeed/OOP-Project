@@ -26,7 +26,8 @@ Output::Output()
 
 	UI.GridLineColor = DARKCYAN;
 
-	UI.CellColor_NoCard = BLACK;
+	UI.CellColor_NoCard = CORNFLOWERBLUE;
+	UI.CellColor_NoCard2 = BEIGE;
 	UI.CellNumFont = 12;
 	UI.CellNumColor = LIGHTCYAN;
 
@@ -185,8 +186,12 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	int cellStartY = GetCellStartY(cellPos);
 
 	pWind->SetPen(UI.GridLineColor, 1);
-	if (cardNum == -1)
-		pWind->SetBrush(UI.CellColor_NoCard);
+	if (cardNum == -1) {
+		if (cellNum % 2 == 0)
+			pWind->SetBrush(UI.CellColor_NoCard);
+		else pWind->SetBrush(UI.CellColor_NoCard2);
+	}
+		
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
 
