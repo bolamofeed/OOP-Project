@@ -31,6 +31,7 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	ITM_DELETE_GAME_OBJ, // Delete the game object in the cell
 	ITM_SAVE_GRID,       // Saving information of the designed grid
 	ITM_OPEN_GRID,       // Open a saved grid from a file and re-drawing it
+	ITM_CANCEL,
 
 	DESIGN_ITM_COUNT	// Number of items in Design Mode
 };

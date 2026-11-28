@@ -19,6 +19,7 @@ enum ActionType // Supported user actions
 	OPEN_GRID,       // Open a saved grid from a file and re-drawing it
 	EXIT,			// Exit Application
 	TO_PLAY_MODE,	// Switch to Mainframe Play Mode
+	CANCEL,
 
 
 	// [2] Actions of Play Mode
