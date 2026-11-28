@@ -31,11 +31,11 @@ Output::Output()
 	UI.CellColor_NoCard = CORNFLOWERBLUE;
 	UI.CellColor_NoCard2 = BEIGE;
 	UI.CellNumFont = 12;
-	UI.CellNumColor = BLACK;
+	UI.CellNumColor = SNOW;
 
 	UI.CellColor_HasCard = MAROON;
 	UI.CardNumFont = 24;
-	UI.CardNumColor = YELLOW;
+	UI.CardNumColor = BLACK;
 
 	
 
@@ -43,10 +43,10 @@ Output::Output()
 	UI.ElevatorYOffset = UI.CellHeight-5;
 
 	// 4 Netrunner Avatar Colors
-	UI.PlayerColors[0] = GREEN;
+	UI.PlayerColors[0] = NAVY;
 	UI.PlayerColors[1] = RED;
-	UI.PlayerColors[2] = YELLOW;
-	UI.PlayerColors[3] = MAGENTA;
+	UI.PlayerColors[2] = BLUEVIOLET;
+	UI.PlayerColors[3] = ORANGE;
 
 	pWind = CreateWind(UI.width, UI.height, UI.wx, UI.wy); 
 	pWind->ChangeTitle("GridRunner Mainframe");
@@ -94,6 +94,7 @@ void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 		pWind->GetIntegerSize(w_Num, h_Num, cardNum);
 		int x = GetCellStartX(cellPos) + (UI.CellWidth - w_Num) / 2;
 		int y = GetCellStartY(cellPos) + (UI.CellHeight - h_Num) / 2;
+		pWind->DrawImage("images\\card.jpg",GetCellStartX(cellPos), GetCellStartY(cellPos), UI.CellWidth, UI.CellHeight);
 		pWind->DrawInteger(x, y, cardNum);
 	}
 }
