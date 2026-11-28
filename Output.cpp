@@ -1,6 +1,5 @@
 #include "Output.h"
 #include "Input.h"
-#include"CellPosition.h"
 
 Output::Output()
 {
@@ -22,17 +21,16 @@ Output::Output()
 	UI.MsgColor = GOLD;
 	UI.PlayerInfoColor = LIGHTBLUE;
 
-	UI.ToolBarColor = DARKGRAY;
+	UI.ToolBarColor = BLACK;
 	UI.StatusBarColor = DARKGRAY; 
 
-	UI.GridLineColor = NAVY;
+	UI.GridLineColor = DARKCYAN;
 
-	UI.CellColor_NoCard = CORNFLOWERBLUE;
-	UI.CellColor_NoCard2 = BEIGE;
+	UI.CellColor_NoCard = BLACK;
 	UI.CellNumFont = 12;
-	UI.CellNumColor =BLACK ;
+	UI.CellNumColor = LIGHTCYAN;
 
-	UI.CellColor_HasCard = MAROON;
+	UI.CellColor_HasCard = DARKBLUE;
 	UI.CardNumFont = 24;
 	UI.CardNumColor = YELLOW;
 
@@ -187,11 +185,8 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	int cellStartY = GetCellStartY(cellPos);
 
 	pWind->SetPen(UI.GridLineColor, 1);
-	if (cardNum == -1) {
-		if (cellNum % 2 == 0)
-			pWind->SetBrush(UI.CellColor_NoCard);
-		else pWind->SetBrush(UI.CellColor_NoCard2);
-	}
+	if (cardNum == -1)
+		pWind->SetBrush(UI.CellColor_NoCard);
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
 

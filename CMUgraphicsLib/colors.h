@@ -181,7 +181,6 @@ const color DARKCYAN = color(0, 139, 139);
 const color DARKMAGENTA = color(139, 0, 139);
 const color DARKRED = color(139, 0, 0);
 const color LIGHTGREEN = color(144, 238, 144);
-const color TEAL = color(0, 128, 128);
 
 
 #endif //COLOR_H
