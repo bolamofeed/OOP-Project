@@ -21,17 +21,17 @@ Output::Output()
 	UI.MsgColor = GOLD;
 	UI.PlayerInfoColor = LIGHTBLUE;
 
-	UI.ToolBarColor = BLACK;
+	UI.ToolBarColor = DARKGRAY;
 	UI.StatusBarColor = DARKGRAY; 
 
-	UI.GridLineColor = DARKCYAN;
+	UI.GridLineColor = NAVY;
 
 	UI.CellColor_NoCard = CORNFLOWERBLUE;
 	UI.CellColor_NoCard2 = BEIGE;
 	UI.CellNumFont = 12;
-	UI.CellNumColor = LIGHTCYAN;
+	UI.CellNumColor = BLACK;
 
-	UI.CellColor_HasCard = DARKBLUE;
+	UI.CellColor_HasCard = MAROON;
 	UI.CardNumFont = 24;
 	UI.CardNumColor = YELLOW;
 
