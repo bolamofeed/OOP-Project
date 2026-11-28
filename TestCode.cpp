@@ -97,7 +97,7 @@ int main()
 		case TO_PLAY_MODE:
 			pOut->PrintMessage("Action: TO_PLAY_MODE selected.");
 			pOut->CreatePlayModeToolBar();
-			pOut->PrintPlayersInfo("P0: " +to_string(CoinsVal)+ " Coins  P1 : " + to_string(CoinsVal) + " Coins  P2 : " + to_string(CoinsVal) + " Coins  P3 : " + to_string(CoinsVal) + " Coins");
+			pOut->PrintPlayersInfo("P0:" + std::to_string(CoinsVal) + "Coins  P1 : " + std::to_string(CoinsVal) + "Coins  P2 : "+ std::to_string(CoinsVal) + "Coins  P3 : "+ std::to_string(CoinsVal) + "Coins");
 			break;
 		case ROLL_DICE:
 			pOut->PrintMessage("Action: ROLL_DICE selected.");
